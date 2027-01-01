@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Angel's poetry site. Requires only Python 3 (standard library)."""
+"""Build RadioJupiter's poetry site. Requires only Python 3 (standard library)."""
 
 from datetime import date
 from html import escape
@@ -262,11 +262,11 @@ def picture(poem, priority=False):
             f'alt="{esc(poem["image_alt"])}"{dims} {loading} decoding="async"></picture>')
 
 
-def layout(title, main, active="", description="Poems by Angel."):
+def layout(title, main, active="", description="Poems by RadioJupiter."):
     def nav(href, label, key):
         current = ' aria-current="page"' if active == key else ""
         return f'<a href="{href}"{current}>{label}</a>'
-    page_title = "Poems by Angel" if title == "Poems by Angel" else f"{title} — Poems by Angel"
+    page_title = "Poems by RadioJupiter" if title == "Poems by RadioJupiter" else f"{title} — Poems by RadioJupiter"
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -286,9 +286,9 @@ def layout(title, main, active="", description="Poems by Angel."):
 <header class="site-header">
 <div class="header-art" aria-hidden="true"></div>
 <div class="header-inner">
-<a class="brand" href="index.html" aria-label="Poems by Angel — home">
+<a class="brand" href="index.html" aria-label="Poems by RadioJupiter — home">
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7Q11 4 16 8 21 4 27 7V26Q21 23 16 27 11 23 5 26Z M16 8V27" fill="none" stroke="currentColor" stroke-width="1"/><path d="M16 0L17 3 20 4 17 5 16 8 15 5 12 4 15 3Z" fill="currentColor"/></svg>
-<span>Angel<span class="brand-sub">Poems</span></span>
+<span>RadioJupiter<span class="brand-sub">Poems</span></span>
 </a>
 <nav aria-label="Main navigation">{nav("index.html", "Poems", "poems")}{nav("about.html", "About", "about")}</nav>
 </div>
@@ -298,7 +298,7 @@ def layout(title, main, active="", description="Poems by Angel."):
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
-<span class="footer-name">Angel</span>
+<span class="footer-name">RadioJupiter</span>
 <span>Written beneath the same stars.</span>
 <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
 </div>
@@ -332,7 +332,7 @@ def render_home(poems):
     main = f'''<section class="intro" aria-labelledby="home-title">
 <div class="intro-copy">
 <p class="eyebrow"><span class="small-star" aria-hidden="true">✦</span> A collection of verse</p>
-<h1 id="home-title">Poems<br><em>by Angel</em></h1>
+<h1 id="home-title">Poems<br><em>by RadioJupiter</em></h1>
 <div class="intro-rule" aria-hidden="true"></div>
 <p class="intro-note">Of fading light, wandering thoughts,<br>and the stars that remain.</p>
 <a class="text-link" href="#collection">Enter the collection <span aria-hidden="true">↓</span></a>
@@ -349,7 +349,7 @@ def render_home(poems):
 {listing}
 </ol>
 </section>'''
-    return layout("Poems by Angel", main, "poems")
+    return layout("Poems by RadioJupiter", main, "poems")
 
 
 def render_poem(poems, i):
@@ -377,7 +377,7 @@ def render_poem(poems, i):
 <div class="poem-heading">
 <a class="text-link back" href="index.html#collection"><span aria-hidden="true">←</span> The collection</a>
 <h1>{esc(p["title"])}</h1>
-<p class="byline">Angel <span aria-hidden="true">·</span> {time_tag(p)}</p>
+<p class="byline">RadioJupiter <span aria-hidden="true">·</span> {time_tag(p)}</p>
 </div>
 {banner}
 <div class="poem-body">
@@ -405,12 +405,12 @@ def render_about():
     )
     main = f'''<section class="about">
 <p class="eyebrow"><span class="small-star" aria-hidden="true">✦</span> The writer</p>
-<h1>About <em>Angel</em></h1>
+<h1>About <em>RadioJupiter</em></h1>
 {ornament()}
 <div class="about-copy">{paragraphs}</div>
 <a class="text-link" href="index.html#collection"><span aria-hidden="true">←</span> Return to the collection</a>
 </section>'''
-    return layout("About", main, "about", "About Angel.")
+    return layout("About", main, "about", "About RadioJupiter.")
 
 
 def build():

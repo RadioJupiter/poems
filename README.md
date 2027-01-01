@@ -1,4 +1,4 @@
-# Poems by Angel
+# Poems by RadioJupiter
 
 A static poetry website for GitHub Pages. The site is generated into the repository root, so GitHub Pages can serve it directly from the **main** branch and **/(root)** folder.
 
