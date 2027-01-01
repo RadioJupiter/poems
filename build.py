@@ -335,11 +335,11 @@ def render_home(poems):
 <h1 id="home-title">Poems<br><em>by RadioJupiter</em></h1>
 <div class="intro-rule" aria-hidden="true"></div>
 <p class="intro-note">Of fading light, wandering thoughts,<br>and the stars that remain.</p>
-<a class="text-link" href="#collection">Enter the collection <span aria-hidden="true">↓</span></a>
+<a class="text-link" href="collection.html">Enter the collection <span aria-hidden="true">↓</span></a>
 </div>
 {celestial_chart()}
-</section>
-<section class="collection" id="collection" aria-labelledby="collection-title">
+</section>'''
+    collection_main = f'''<section class="collection" id="collection" aria-labelledby="collection-title">
 <div class="section-heading">
 <h2 id="collection-title">The Collection</h2>
 <span class="section-line" aria-hidden="true"></span>
@@ -349,7 +349,7 @@ def render_home(poems):
 {listing}
 </ol>
 </section>'''
-    return layout("Poems by RadioJupiter", main, "poems")
+    return layout("Poems by RadioJupiter", main, "poems"), layout("The Collection", collection_main, "poems")
 
 
 def render_poem(poems, i):
@@ -375,7 +375,7 @@ def render_poem(poems, i):
     pager = f'<nav class="pager" aria-label="More poems">{"".join(neighbors)}</nav>' if neighbors else ""
     main = f'''<article class="poem">
 <div class="poem-heading">
-<a class="text-link back" href="index.html#collection"><span aria-hidden="true">←</span> The collection</a>
+<a class="text-link back" href="collection.html"><span aria-hidden="true">←</span> The collection</a>
 <h1>{esc(p["title"])}</h1>
 <p class="byline">RadioJupiter <span aria-hidden="true">·</span> {time_tag(p)}</p>
 </div>
@@ -391,7 +391,7 @@ def render_poem(poems, i):
 </article>
 <div class="poem-end">
 {pager}
-<a class="text-link" href="index.html#collection"><span aria-hidden="true">←</span> Return to the collection</a>
+<a class="text-link" href="collection.html"><span aria-hidden="true">←</span> Return to the collection</a>
 </div>'''
     return layout(p["title"], main, "poems", p["stanzas"][0][0])
 
@@ -408,14 +408,15 @@ def render_about():
 <h1>About <em>RadioJupiter</em></h1>
 {ornament()}
 <div class="about-copy">{paragraphs}</div>
-<a class="text-link" href="index.html#collection"><span aria-hidden="true">←</span> Return to the collection</a>
+<a class="text-link" href="collection.html"><span aria-hidden="true">←</span> Return to the collection</a>
 </section>'''
     return layout("About", main, "about", "About RadioJupiter.")
 
 
 def build():
     poems = load_poems()
-    pages = {"index.html": render_home(poems), "about.html": render_about()}
+    home_page, collection_page = render_home(poems)
+    pages = {"index.html": home_page, "collection.html": collection_page, "about.html": render_about()}
     for i, p in enumerate(poems):
         pages[p["url"]] = render_poem(poems, i)
 
