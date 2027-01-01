@@ -18,4 +18,4 @@ Writing Radio did for hours, escaping reality through words. Thoughts that they 
 
 If ever embarrassed of the rumination a thought occurred to no longer think those things and so their mind began to mold itself into a thinker. A thinker who thought in great depth about thinking, existence and their own private communication with the world around them.
 
-This led to RadioJupiter. A mind untainted by restrictions on what could be or why to cast the inner voice into the universe and Jupiter, ever a source of connection it all simply came to be that RadioJupiter would be, their calling.
+This led to RadioJupiter. It simply came to be, the way childhood things do. A kid obsessed with dials and radios, turning knobs to hear what the static might be hiding, and Jupiter, ever a source of connection. A mind untainted by restrictions on what could be, casting its inner voice into the universe. RadioJupiter became their calling.
