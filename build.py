@@ -422,7 +422,7 @@ def build():
 
     previous = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else []
     for name in pages:
-        if name not in {"index.html", "about.html"} and name not in previous and (ROOT / name).exists():
+        if name not in {"index.html", "collection.html", "about.html"} and name not in previous and (ROOT / name).exists():
             raise ValueError(f"Refusing to overwrite existing file {name}; choose another slug.")
     for name in previous:
         if (isinstance(name, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*\.html", name)
